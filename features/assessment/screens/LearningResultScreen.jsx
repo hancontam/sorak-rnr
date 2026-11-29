@@ -272,7 +272,6 @@ export default function LearningResultScreen() {
             data.student.fullName
           )}
           record={semesterResult}
-          parent
         />
       ) : (
         <Empty text={t('Chưa công bố kết quả.')} />
@@ -292,7 +291,6 @@ export default function LearningResultScreen() {
             record={{ ...data.record, weeklyStats: data.weeklyStats }}
             week={shownWeek}
             maxRoses={data.record?.maxRoses}
-            parent
           />
         ) : (
           <Empty
@@ -371,9 +369,10 @@ export default function LearningResultScreen() {
       <FlatList
         className="flex-1"
         contentContainerClassName="mx-auto w-full max-w-xl gap-2 p-4 pb-8"
-        // Giáo viên xem cả lớp dạng bảng (một mục chứa cả bảng); phụ huynh vẫn là thẻ của một bé.
-        data={error ? [] : parent ? students : students.length ? [{ id: 'table' }] : []}
-        keyExtractor={(student) => String(student.id)}
+        // Giáo viên xem cả lớp dạng bảng (một mục chứa cả bảng). Phụ huynh không có danh sách
+        // (`students` rỗng) nên thẻ của bé hiện ở renderEmpty.
+        data={!error && students.length ? [{ id: 'table' }] : []}
+        keyExtractor={(item) => item.id}
         keyboardShouldPersistTaps="handled"
         // FlatList trên Android mặc định ẩn hàng ngoài màn hình; KeyboardAwareScrollView cần đo hàng
         // đang nhập để cuộn lên trên bàn phím, nếu không app treo (ANR) khi focus ô ở cuối danh sách.
@@ -383,35 +382,15 @@ export default function LearningResultScreen() {
         ListEmptyComponent={renderEmpty()}
         refreshing={pull.refreshing}
         onRefresh={pull.onRefresh}
-        renderItem={({ item }) =>
-          !parent ? (
-            monthly ? (
-              shownWeek ? (
-                <MonthlyWeekTable rows={students} week={shownWeek} avatarOf={result.avatarOf} />
-              ) : (
-                <MonthlySummaryTable rows={students} maxRoses={weeks} avatarOf={result.avatarOf} />
-              )
+        renderItem={() =>
+          monthly ? (
+            shownWeek ? (
+              <MonthlyWeekTable rows={students} week={shownWeek} avatarOf={result.avatarOf} />
             ) : (
-              <SemesterTable rows={students} avatarOf={result.avatarOf} />
+              <MonthlySummaryTable rows={students} maxRoses={weeks} avatarOf={result.avatarOf} />
             )
-          ) : monthly ? (
-            <MonthlyResultCard
-              title={item.name}
-              code={item.code}
-              avatarUrl={result.avatarOf(item.id, item.code, item.name)}
-              record={item}
-              week={shownWeek}
-              maxRoses={weeks}
-              compact
-            />
           ) : (
-            <SemesterResultCard
-              title={item.name}
-              code={item.code}
-              avatarUrl={result.avatarOf(item.id, item.code, item.name)}
-              record={item}
-              compact
-            />
+            <SemesterTable rows={students} avatarOf={result.avatarOf} />
           )
         }
       />

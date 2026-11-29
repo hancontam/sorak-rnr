@@ -54,14 +54,6 @@ export function dayTitle(value, locale) {
   return `${['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'][day]}, ${shortDate(value)}/${value.slice(0, 4)}`;
 }
 
-export function weekLabel(dates, locale, t) {
-  const [start] = dates;
-  const end = dates[6];
-  return start.slice(0, 7) === end.slice(0, 7)
-    ? t('Tuần {from}–{to}', { from: Number(start.slice(8)), to: Number(end.slice(8)) })
-    : `${shortDate(start, locale)}–${shortDate(end, locale)}`;
-}
-
 export function selectMonth(date, year, month) {
   const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
   const day = Math.min(Number(date.slice(8)), lastDay);

@@ -1,11 +1,8 @@
-import { ChevronDown, ChevronUp } from 'lucide-react-native';
-import { useState } from 'react';
-import { Image, Pressable, View } from 'react-native';
+import { Image, View } from 'react-native';
 
 import { AccountAvatar } from '@/components/shared/AccountAvatar';
 import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
-import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 import { cn } from '@/lib/utils';
 import { useTranslation } from '@/shared/i18n/useLanguage';
@@ -54,83 +51,21 @@ function WeekRose({ given }) {
   );
 }
 
-const DOMAINS = [
-  ['physical', 'Thể chất'],
-  ['cognitive', 'Nhận thức'],
-  ['language', 'Ngôn ngữ'],
-  ['socioEmotional', 'Tình cảm và kỹ năng xã hội'],
-  ['aesthetic', 'Thẩm mỹ'],
-];
-
-function Header({ title, code, avatarUrl, badge, right, compact }) {
-  return (
-    <View className={cn('flex-row items-center gap-3 px-4', compact ? 'py-2.5' : 'pb-3 pt-3.5')}>
-      <AccountAvatar
-        user={{ fullName: title, avatarUrl }}
-        className={compact ? 'size-8' : 'size-9'}
-      />
-      <View className="min-w-0 flex-1 gap-0.5">
-        <Text numberOfLines={1} className="text-sm font-semibold">
-          {title}
-        </Text>
-        {code ? <Text className="font-mono text-2xs text-muted-foreground">{code}</Text> : null}
-      </View>
-      {badge ? (
-        <Badge variant="secondary">
-          <Text>{badge}</Text>
-        </Badge>
-      ) : null}
-      {right}
-    </View>
-  );
-}
-
-// Danh sách cả lớp: mỗi bé một khối thu gọn (tóm tắt một dòng), bấm để mở đủ chỉ số và nhận xét.
-// Màn một bé (PH) truyền compact = false để hiện đầy đủ ngay.
-function Collapsible({ compact, title, code, avatarUrl, badge, value, summary, children }) {
-  const t = useTranslation();
-  const [open, setOpen] = useState(false);
-  if (!compact)
-    return (
-      <Card className="gap-0 py-0">
-        <Header title={title} code={code} avatarUrl={avatarUrl} badge={badge} right={value} />
-        {children}
-      </Card>
-    );
+// Thẻ kết quả của một bé (màn PH): đầu thẻ có avatar, tên, mã và dấu kết quả bên phải.
+function ResultCard({ title, code, avatarUrl, value, children }) {
   return (
     <Card className="gap-0 py-0">
-      <Pressable
-        accessibilityRole="button"
-        accessibilityState={{ expanded: open }}
-        accessibilityLabel={t(open ? 'Thu gọn {name}' : 'Xem chi tiết {name}', { name: title })}
-        onPress={() => setOpen(!open)}
-        className="active:bg-muted">
-        <Header
-          compact
-          title={title}
-          code={code}
-          avatarUrl={avatarUrl}
-          badge={badge}
-          right={
-            <View className="flex-row items-center gap-1.5">
-              {value}
-              <Icon
-                as={open ? ChevronUp : ChevronDown}
-                size={16}
-                className="text-muted-foreground"
-              />
-            </View>
-          }
-        />
-        {!open && summary ? (
-          <Text
-            numberOfLines={1}
-            className="-mt-1 pb-2.5 pl-[60px] pr-4 text-2xs text-muted-foreground">
-            {summary}
+      <View className="flex-row items-center gap-3 px-4 pb-3 pt-3.5">
+        <AccountAvatar user={{ fullName: title, avatarUrl }} className="size-9" />
+        <View className="min-w-0 flex-1 gap-0.5">
+          <Text numberOfLines={1} className="text-sm font-semibold">
+            {title}
           </Text>
-        ) : null}
-      </Pressable>
-      {open ? children : null}
+          {code ? <Text className="font-mono text-2xs text-muted-foreground">{code}</Text> : null}
+        </View>
+        {value}
+      </View>
+      {children}
     </Card>
   );
 }
@@ -171,25 +106,10 @@ function Notes({ label, value, fallback }) {
   );
 }
 
-export function MonthlyResultCard({
-  title,
-  code,
-  avatarUrl,
-  record,
-  week,
-  maxRoses,
-  parent,
-  compact = false,
-}) {
+export function MonthlyResultCard({ title, code, avatarUrl, record, week, maxRoses }) {
   const t = useTranslation();
   const stats = week && record?.weeklyStats?.[`week${week}`];
-  const rose = week
-    ? parent
-      ? record?.id
-        ? record.weeks?.[`week${week}`]
-        : null
-      : record?.[`week${week}Rose`]
-    : null;
+  const rose = week && record?.id ? record.weeks?.[`week${week}`] : null;
   const hasRoses = Number.isInteger(record?.rosesCount) && maxRoses > 0;
   const marks = week ? (
     rose === true || rose === false ? (
@@ -202,28 +122,8 @@ export function MonthlyResultCard({
       {record?.isLotus === true ? <LotusMark /> : null}
     </View>
   );
-  const summary = week
-    ? [
-        stats?.attendanceRate !== undefined && `${t('Chuyên cần')} ${stats.attendanceRate}%`,
-        stats?.goalsRate !== undefined && `${t('Mục tiêu')} ${stats.goalsRate}%`,
-        stats?.healthStatus && t(stats.healthStatus),
-      ]
-        .filter(Boolean)
-        .join(' · ')
-    : [
-        record?.teacherNotes || t('Chưa có nhận xét.'),
-        !parent && record?.parentFeedback ? t('PH đã phản hồi') : null,
-      ]
-        .filter(Boolean)
-        .join(' · ');
   return (
-    <Collapsible
-      compact={compact}
-      title={title}
-      code={code}
-      avatarUrl={avatarUrl}
-      value={marks}
-      summary={summary}>
+    <ResultCard title={title} code={code} avatarUrl={avatarUrl} value={marks}>
       {week ? (
         <>
           <Metric
@@ -251,42 +151,24 @@ export function MonthlyResultCard({
             value={record?.teacherNotes}
             fallback="Chưa có nhận xét."
           />
-          {!parent ? (
-            <Notes
-              label="Phản hồi của phụ huynh"
-              value={record?.parentFeedback}
-              fallback="Chưa có phản hồi."
-            />
-          ) : null}
         </>
       )}
-    </Collapsible>
+    </ResultCard>
   );
 }
 
-export function SemesterResultCard({ title, code, avatarUrl, record, parent, compact = false }) {
+export function SemesterResultCard({ title, code, avatarUrl, record }) {
   const t = useTranslation();
-  const domains = parent
-    ? Array.isArray(record.domains)
-      ? record.domains.map(({ name, rating, score }) => [
-          name,
-          [rating ? t(rating) : null, Number.isFinite(score) ? `${score}%` : null]
-            .filter(Boolean)
-            .join(' · '),
-        ])
-      : []
-    : DOMAINS.map(([key, label]) => {
-        const data = record.domainBreakdown?.[key];
-        return [label, percent(data?.rate, data?.achieved, data?.total)];
-      });
-  const attendance = percent(
-    record.attendance?.rate,
-    record.attendance?.presentDays,
-    record.attendance?.totalDays
-  );
+  const domains = Array.isArray(record.domains)
+    ? record.domains.map(({ name, rating, score }) => [
+        name,
+        [rating ? t(rating) : null, Number.isFinite(score) ? `${score}%` : null]
+          .filter(Boolean)
+          .join(' · '),
+      ])
+    : [];
   return (
-    <Collapsible
-      compact={compact}
+    <ResultCard
       title={title}
       code={code}
       avatarUrl={avatarUrl}
@@ -294,9 +176,7 @@ export function SemesterResultCard({ title, code, avatarUrl, record, parent, com
         Number.isFinite(record.attendance?.rate) ? (
           <Text className="font-mono text-xs font-semibold">{record.attendance.rate}%</Text>
         ) : null
-      }
-      summary={record.teacherNotes || t('Chưa có nhận xét.')}>
-      {!parent ? <Metric label="Chuyên cần" value={attendance} /> : null}
+      }>
       {domains
         .filter(([label]) => label)
         .map(([label, value], index) => (
@@ -307,6 +187,6 @@ export function SemesterResultCard({ title, code, avatarUrl, record, parent, com
         value={record.teacherNotes}
         fallback="Chưa có nhận xét."
       />
-    </Collapsible>
+    </ResultCard>
   );
 }

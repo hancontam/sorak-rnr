@@ -156,7 +156,7 @@ export function routineTitle(frame, isParent, t) {
 const count = (value) => (Number.isInteger(value) && value >= 0 ? value : null);
 const recordState = (flag) => (flag === true ? 'done' : flag === false ? 'todo' : 'unknown');
 
-export const ATTENDANCE_LABELS = {
+const ATTENDANCE_LABELS = {
   PRESENT: 'Có mặt',
   EXCUSED_ABSENCE: 'Vắng có phép',
   UNEXCUSED_ABSENCE: 'Vắng không phép',

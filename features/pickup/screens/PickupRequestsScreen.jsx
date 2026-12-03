@@ -99,7 +99,7 @@ export default function PickupRequestsScreen() {
     if (await requests.reload()) closeForm();
   }
 
-  // Hỏi lại trước khi gửi đơn mới. Duyệt, từ chối, hủy đơn đã xác nhận trong sheet chi tiết.
+  // Hỏi lại trước khi gửi đơn mới. Duyệt, từ chối đã xác nhận trong sheet chi tiết.
   function confirmCreate(body) {
     const selected = isParent
       ? query.data?.student

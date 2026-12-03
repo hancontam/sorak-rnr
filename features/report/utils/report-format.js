@@ -95,8 +95,6 @@ export const authorizationStatus = (value) =>
     APPROVED: 'Đã duyệt',
     PENDING: 'Chờ duyệt',
     REJECTED: 'Từ chối',
-    CANCELLED: 'Đã hủy',
-    EXPIRED: 'Hết hạn',
   })[value] || 'Chưa rõ trạng thái';
 
 export function reportError(error) {

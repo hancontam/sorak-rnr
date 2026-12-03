@@ -1,3 +1,4 @@
+import { REQUEST_STATUS } from '@/features/pickup/utils/pickup-request';
 import { apiClient } from '@/shared/api/client';
 
 function readData(response) {
@@ -57,6 +58,17 @@ function readReport(data, expectedStudentId) {
       data[section].history.some((record) => !record || typeof record !== 'object')
     )
       throw new Error('Hệ thống trả thiếu một phần báo cáo.');
+  }
+  // Ủy quyền chỉ còn ba trạng thái; bỏ đơn cũ trạng thái khác (CANCELLED) và đếm lại tổng cho khớp.
+  const authorizations = data.authorizations.history.filter((item) =>
+    Object.hasOwn(REQUEST_STATUS, item.status)
+  );
+  if (authorizations.length !== data.authorizations.history.length) {
+    data.authorizations = {
+      ...data.authorizations,
+      history: authorizations,
+      total: authorizations.length,
+    };
   }
   return data;
 }

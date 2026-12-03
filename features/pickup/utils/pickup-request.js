@@ -3,8 +3,6 @@ export const REQUEST_STATUS = {
   PENDING: 'Chờ duyệt',
   APPROVED: 'Đã duyệt',
   REJECTED: 'Đã từ chối',
-  CANCELLED: 'Đã hủy',
-  EXPIRED: 'Hết hạn',
 };
 
 const dmy = (value) =>

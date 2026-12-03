@@ -14,14 +14,12 @@ import {
 } from '../api/pickup-requests.api';
 
 const DONE_MESSAGES = {
-  cancel: 'Đã hủy đơn ủy quyền.',
   approve: 'Đã duyệt đơn ủy quyền.',
   reject: 'Đã từ chối đơn ủy quyền.',
 };
 
 const EXPECTED_STATUS = {
   create: 'PENDING',
-  cancel: 'CANCELLED',
   approve: 'APPROVED',
   reject: 'REJECTED',
 };
@@ -100,8 +98,7 @@ export function usePickupRequests({ enabled = true, date = schoolToday(), creati
 
   async function act(action, requestId, body) {
     if (!allowed || !query.isSuccess || running.current || needsReload) return false;
-    if (!(isParent ? ['create', 'cancel'] : ['create', 'approve', 'reject']).includes(action))
-      return false;
+    if (!(isParent ? ['create'] : ['create', 'approve', 'reject']).includes(action)) return false;
     if (
       action === 'create' &&
       !isParent &&

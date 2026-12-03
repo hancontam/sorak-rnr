@@ -84,7 +84,7 @@ Ngày 09/11 gọi lại `GET /parent/schedule` trên test2 cho ngày 02/11: resp
 
 ## BE-07 — Đăng nhập mobile không Turnstile ở production
 
-**Trạng thái:** đề xuất ngày 19/11; app đã bỏ WebView Turnstile theo quyết định của nhóm.
+**Trạng thái:** đã xong. Đề xuất ngày 19/11; backend bỏ Turnstile cho mobile ở production ngày 02/12. Thử ngày 03/12 bằng tài khoản không tồn tại: `mamnonhontre.sorak.io.vn` với `X-Client-Platform: android` trả 401 (qua bước chặn bot), không có header vẫn trả 400 `botBlocked`; test2 không chặn cả hai. Chưa kiểm chứng lại phần rủi ro token cố định bên dưới.
 
 **Cần gì/vì sao:** app gửi `/auth/login` không có `captchaToken`, kèm `X-Client-Platform: android|ios`. Backend chỉ bỏ qua Turnstile cho trường hợp này khi `NODE_ENV !== 'production'` hoặc `ALLOW_MOBILE_BYPASS=true`, nên môi trường production phải bật biến này trước khi phát hành bản mobile mới, nếu không đăng nhập sẽ trả 400 `botBlocked`.
 

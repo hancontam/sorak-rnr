@@ -33,7 +33,7 @@ function Field({ label, value, mono }) {
 }
 
 // Chi tiết một đơn ủy quyền khi bấm dòng trong bảng. Sheet là bước xác nhận: giáo viên duyệt hoặc
-// nhập lý do rồi từ chối, phụ huynh hủy đơn đang chờ; không mở thêm hộp thoại hỏi lại.
+// nhập lý do rồi từ chối; phụ huynh chỉ xem. Không mở thêm hộp thoại hỏi lại.
 export function PickupRequestSheet({
   request,
   isParent,
@@ -118,14 +118,6 @@ export function PickupRequestSheet({
               <AlertDescription className="text-xs">{error}</AlertDescription>
             </Alert>
           ) : null}
-          {pending && isParent ? (
-            <Button
-              variant="destructive-soft"
-              disabled={disabled}
-              onPress={() => onAction('cancel')}>
-              <Text>{t(saving ? 'Đang lưu…' : 'Hủy đơn')}</Text>
-            </Button>
-          ) : null}
           {pending && !isParent && rejecting ? (
             <View className="gap-2">
               <BottomSheetInput
@@ -146,7 +138,7 @@ export function PickupRequestSheet({
                     setRejecting(false);
                     setReason('');
                   }}>
-                  <Text>{t('Hủy')}</Text>
+                  <Text>{t('Quay lại')}</Text>
                 </Button>
                 <Button
                   variant="destructive"

@@ -39,7 +39,7 @@ function Person({ request }) {
 }
 
 // Bảng đơn ủy quyền như trên web. Giáo viên: cột cố định là học sinh; phụ huynh xem đơn của con nên
-// cột cố định là người được ủy quyền. Bấm một dòng mở chi tiết và thao tác (duyệt, từ chối, hủy).
+// cột cố định là người được ủy quyền. Bấm một dòng mở chi tiết và thao tác (duyệt, từ chối).
 export function PickupRequestTable({ requests, isParent, onOpen }) {
   const t = useTranslation();
   const lead = isParent

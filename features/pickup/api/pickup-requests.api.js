@@ -1,6 +1,8 @@
 import { apiClient } from '@/shared/api/client';
 import { getDismissalStudents } from '@/features/daily/api/daily-records.api';
 
+import { REQUEST_STATUS } from '../utils/pickup-request';
+
 function readData(response) {
   if (response.data?.success !== true || !response.data.data) {
     throw new Error('Hệ thống chưa xác nhận yêu cầu ủy quyền.');
@@ -32,7 +34,12 @@ export async function getPickupRequests({ isParent, studentId, classId, date, si
     throw new Error('Danh sách ủy quyền thiếu mã đơn hoặc chưa đúng định dạng.');
   }
 
-  return { requests, stats: data.stats, student: data.student };
+  // Đơn chỉ có Chờ duyệt, Đã duyệt, Đã từ chối. Đơn cũ trạng thái khác (vd. CANCELLED trước khi bỏ
+  // chức năng hủy) không hiện cho giáo viên lẫn phụ huynh.
+  return {
+    requests: requests.filter((item) => Object.hasOwn(REQUEST_STATUS, item.status)),
+    student: data.student,
+  };
 }
 
 export async function getAuthorizationStudents({ classId, date, signal }) {
@@ -64,10 +71,6 @@ export async function submitPickupRequest({ isParent, classId, action, id, body 
     const created = readData(await apiClient.post('/parent/requests/pickup', body));
     if (!created.id) throw new Error('Hệ thống chưa trả mã đơn mới. Hãy tải lại danh sách.');
     return String(created.id);
-  }
-  if (isParent && action === 'cancel' && id) {
-    readData(await apiClient.post(`/parent/requests/pickup/${encodeURIComponent(id)}/cancel`));
-    return id;
   }
   if (!isParent && id && (action === 'approve' || action === 'reject')) {
     readData(

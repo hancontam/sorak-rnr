@@ -486,8 +486,6 @@ export const english = {
   'Đã duyệt': 'Approved',
   'Chờ duyệt': 'Pending approval',
   'Từ chối': 'Rejected',
-  'Đã hủy': 'Canceled',
-  'Hết hạn': 'Expired',
   'Bạn chưa được cấp quyền xem dữ liệu này.':
     'You do not have permission to view this information.',
   'Chưa tìm thấy hồ sơ hoặc lớp học này.': 'This student profile or class could not be found.',
@@ -661,7 +659,6 @@ export const english = {
   'Tất cả': 'All',
   'Gửi đơn ủy quyền chờ duyệt?': 'Submit pickup authorization for approval?',
   'Tạo đơn ủy quyền đã duyệt?': 'Create an approved pickup authorization?',
-  'Hủy đơn đang chờ duyệt?': 'Cancel the pending request?',
   'Duyệt đơn ủy quyền?': 'Approve this authorization?',
   'Từ chối đơn ủy quyền?': 'Reject this authorization?',
   'Kiểm tra lại đơn vừa gửi': 'Check the submitted request',
@@ -675,7 +672,6 @@ export const english = {
   'Đã từ chối': 'Rejected',
   'Người đón trẻ': 'Pickup person',
   'Học sinh {name}': 'Student: {name}',
-  'Hủy đơn': 'Cancel request',
   'Nhập lý do từ chối': 'Enter a rejection reason',
   'Lý do từ chối': 'Rejection reason',
   'Xác nhận từ chối': 'Confirm rejection',
@@ -957,7 +953,6 @@ export const english = {
   'Đã gửi đơn ủy quyền, đang chờ giáo viên duyệt.':
     'Authorization sent, waiting for the teacher to approve.',
   'Đã tạo đơn ủy quyền đã duyệt.': 'Approved authorization created.',
-  'Đã hủy đơn ủy quyền.': 'Authorization cancelled.',
   'Đã duyệt đơn ủy quyền.': 'Authorization approved.',
   'Đã từ chối đơn ủy quyền.': 'Authorization rejected.',
   Vắng: 'Absent',
